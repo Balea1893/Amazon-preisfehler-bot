@@ -70,3 +70,14 @@ def main():
 
 if __name__ == '__main__':
     main()
+if os.getenv("TELEGRAM_TEST") == "1":
+    response = requests.post(
+        f"https://api.telegram.org/bot{TOKEN}/sendMessage",
+        json={
+            "chat_id": CHAT_ID,
+            "text": "✅ Dein Amazon-Preisalarm ist verbunden!"
+        },
+        timeout=15
+    )
+    response.raise_for_status()
+    sys.exit(0)
