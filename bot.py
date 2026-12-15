@@ -26,10 +26,10 @@ def send(message):
 
 
 def main():
-    # Vorübergehender Verbindungstest: wird bei JEDEM Lauf verschickt.
-    # Nach dem erfolgreichen Test sollte diese Zeile wieder entfernt werden.
-    send("✅ Amazon-Preisalarm: Telegram-Verbindung funktioniert. Dies ist eine Testnachricht, kein Preisfund.")
-    print("Telegram-Testnachricht erfolgreich verschickt.")
+    # Einmaliges Zeitfenster pro Tag, ungefähr 09:00 Uhr deutscher Winterzeit.
+    # GitHub Actions kann Läufe verzögern oder auslassen.
+    now = datetime.now(timezone.utc)
+    daily_status = now.hour == 8 and now.minute < 30
     checked = 0
     alerts = 0
     for url in FEEDS:
@@ -66,8 +66,12 @@ def main():
     print(f"RSS-Quellen mit Einträgen: {checked}; Angebotsmeldungen: {alerts}")
     if checked == 0:
         print("WARNUNG: Die RSS-Quelle liefert keine lesbaren Angebote. Die Preisüberwachung ist nicht bestätigt.")
+    if daily_status:
+        state = ("Quelle liefert Einträge" if checked else "Keine lesbaren Angebotsdaten – Überwachung eingeschränkt")
+        send(f"📋 Amazon-Preisalarm Tagesstatus\nProgramm ausgeführt. {state}.\nAngebotsmeldungen in diesem Durchlauf: {alerts}.\nHinweis: Kein vollständiger Amazon-Preisvergleich.")
 
 
 if __name__ == "__main__":
     main()
+
 
