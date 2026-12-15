@@ -10,7 +10,7 @@ import feedparser
 import requests
 
 STATE = Path('seen.json')
-FEEDS = [s.strip() for s in os.getenv('RSS_FEEDS', 'https://de.camelcamelcamel.com/popular.xml?deal=1').split(',') if s.strip()]
+FEEDS = ['https://de.camelcamelcamel.com/popular.xml?deal=1']
 MIN_DISCOUNT = int(os.getenv('MIN_DISCOUNT', '50'))
 TOKEN = os.environ['TELEGRAM_BOT_TOKEN']
 CHAT_ID = os.environ['TELEGRAM_CHAT_ID']
